@@ -24,6 +24,12 @@ def validate(line: str) -> str:
         raise ValueError("trim the call before entering it")
     if len(line) > LIMIT:
         raise ValueError(f"{len(line)} characters exceeds the {LIMIT} gate")
+    if "\n" in line:
+        raise ValueError("the call must stay on one line")
+    # The brief demands conviction: the line has to name a winner,
+    # not sit on the fence between the two sides.
+    if " win " not in line and " wins " not in line:
+        raise ValueError("the call never says who wins")
     return line
 
 
